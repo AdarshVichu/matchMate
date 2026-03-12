@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #A8D8EA;
+    /* Soft Blue */
+    --color-secondary: #FFAAA7;
+    /* Soft Coral */
+    --color-accent: #FFD3B6;
+    /* Soft Peach */
+    --color-highlight: #FC6C85;
+    /* Watermelon Pink */
+    --color-pastel-blue: #A8D8EA;
+    --color-pastel-pink: #FFAAA7;
+    --color-pastel-peach: #FFD3B6;
+    --color-watermelon: #FC6C85;
+    --font-brand: "Montserrat", "Poppins", sans-serif;
+    --font-ui: "Inter", "Nunito", sans-serif;
+    --font-header: "Poppins", sans-serif;
+    --font-body: "Inter", "Nunito", sans-serif;
+    --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+    * {
+        font-family: var(--font-body);
+    }
+
+    body {
+        @apply bg-[#FDFDFD] text-[#444444] font-medium;
+        font-family: var(--font-body);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-header);
+    }
+
+    button,
+    input,
+    select,
+    textarea,
+    a,
+    th {
+        font-family: var(--font-ui);
+    }
+
+    ::selection {
+        @apply bg-[#FC6C85]/30 text-[#444444];
+    }
+}
+
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-premium::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .scrollbar-premium::-webkit-scrollbar-track {
+        @apply bg-black;
+    }
+
+    .scrollbar-premium::-webkit-scrollbar-thumb {
+        @apply bg-[#A8D8EA]/40 rounded-full hover:bg-[#A8D8EA]/60 transition-colors;
+    }
+}
+
+/* Custom animations */
+@keyframes ambient-glow {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+}
+
+.animate-ambient {
+    animation: ambient-glow 10s ease-in-out infinite;
+}
